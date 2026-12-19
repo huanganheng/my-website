@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/my-website/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="黄安恒的个人品牌站——全栈工程师，热爱技术，专注大语言模型。在这里了解我的项目作品与技术实践。"
+    />
+    <title>黄安恒 · 全栈工程师</title>
+    <script>
+      // 主题初始化：localStorage 已存值 > 系统 prefers-color-scheme > 默认亮色
+      // 必须内联在 head，首帧渲染前完成，避免暗色用户刷新时闪屏（FOUC）
+      (function () {
+        var stored = null;
+        try {
+          stored = localStorage.getItem('theme');
+        } catch (e) {
+          /* localStorage 不可用时回退跟随系统偏好 */
+        }
+        var prefersDark = false;
+        try {
+          prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        } catch (e) {
+          /* 系统主题偏好不可用时默认亮色 */
+        }
+        var dark =
+          stored === 'dark' ||
+          (!stored && prefersDark);
+        document.documentElement.classList.toggle('dark', dark);
+      })();
+    </script>
+    <script type="module" crossorigin src="/my-website/assets/index-Tv3c39ye.js"></script>
+    <link rel="stylesheet" crossorigin href="/my-website/assets/index-C9I5s305.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
