@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 锚点平滑滚动（若 review 判定属动画，移除本条即改为静态跳转） */
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  /* 亮色主题：渐变底色与粒子颜色（色值经过对比度校验，见 tasks 4.2） */
+  --hero-gradient: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 45%, #f8fafc 100%);
+  --particle-color: rgba(79, 70, 229, 0.35);
+}
+
+html.dark {
+  /* 暗色主题 */
+  --hero-gradient: linear-gradient(135deg, #020617 0%, #1e1b4b 55%, #0f172a 100%);
+  --particle-color: rgba(165, 180, 252, 0.4);
+}
